@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://s3wo06arhkv5"]
+
+[ext_resource type="Texture2D" uid="uid://l1rdpeo53ho4" path="res://assets/textures/backgrounds/map-background.png" id="1_dphjl"]
+[ext_resource type="PackedScene" uid="uid://vrwdblxsefat" path="res://scenes/player/player.tscn" id="2_sl2e5"]
+
+[node name="World" type="Node2D" unique_id=315160795]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1664833614]
+texture = ExtResource("1_dphjl")
+centered = false
+
+[node name="Player" parent="." unique_id=695823550 instance=ExtResource("2_sl2e5")]
+position = Vector2(56, 48)
