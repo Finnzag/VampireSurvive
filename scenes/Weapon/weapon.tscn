@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ybo2qqcsww3s" path="res://assets/textures/gun.png" id="1_uf51t"]
 [ext_resource type="Script" uid="uid://d3lf8bdgd0hyd" path="res://scenes/Weapon/weapon.gd" id="2_s8wmu"]
+[ext_resource type="Texture2D" uid="uid://bffrqleyo3h4b" path="res://assets/textures/muzzle-flash.png" id="3_s8wmu"]
 
 [sub_resource type="Animation" id="Animation_uf51t"]
 length = 0.001
@@ -17,10 +18,39 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flash:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_4u1sj"]
+resource_name = "flash"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999, 0.3, 0.39999998, 0.49999997, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0]
+}
 
 [sub_resource type="Animation" id="Animation_s8wmu"]
 resource_name = "shoot"
-length = 0.19999999999999998
+length = 0.28
 step = 0.04
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -34,10 +64,23 @@ tracks/0/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flash:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4u1sj"]
 _data = {
 &"RESET": SubResource("Animation_uf51t"),
+&"flash": SubResource("Animation_4u1sj"),
 &"shoot": SubResource("Animation_s8wmu")
 }
 
@@ -50,3 +93,8 @@ script = ExtResource("2_s8wmu")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1362599524]
 libraries/ = SubResource("AnimationLibrary_4u1sj")
+
+[node name="Flash" type="Sprite2D" parent="." unique_id=2109885640]
+position = Vector2(18, -4)
+texture = ExtResource("3_s8wmu")
+hframes = 5

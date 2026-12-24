@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://s3wo06arhkv5"]
 
+[ext_resource type="Script" uid="uid://ud68bymv75gx" path="res://scenes/world/world.gd" id="1_1fp7r"]
 [ext_resource type="Texture2D" uid="uid://l1rdpeo53ho4" path="res://assets/textures/backgrounds/map-background.png" id="1_dphjl"]
 [ext_resource type="PackedScene" uid="uid://vrwdblxsefat" path="res://scenes/player/player.tscn" id="2_sl2e5"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fp7r"]
+size = Vector2(20, 407)
+
 [node name="World" type="Node2D" unique_id=315160795]
+script = ExtResource("1_1fp7r")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1664833614]
 texture = ExtResource("1_dphjl")
@@ -11,3 +16,43 @@ centered = false
 
 [node name="Player" parent="." unique_id=695823550 instance=ExtResource("2_sl2e5")]
 position = Vector2(56, 48)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=482388282]
+position = Vector2(4, 1)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1695972521]
+position = Vector2(-10, 137)
+shape = SubResource("RectangleShape2D_1fp7r")
+metadata/_edit_lock_ = true
+
+[node name="RigthWall" type="StaticBody2D" parent="." unique_id=2119326964]
+position = Vector2(-5, -2)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigthWall" unique_id=557675266]
+position = Vector2(350, 136)
+shape = SubResource("RectangleShape2D_1fp7r")
+metadata/_edit_lock_ = true
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=990945891]
+position = Vector2(1, 11)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=1165310719]
+position = Vector2(163.5, -10)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_1fp7r")
+metadata/_edit_lock_ = true
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=642649268]
+position = Vector2(8, 290)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1316537178]
+position = Vector2(163.5, -10)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_1fp7r")
+metadata/_edit_lock_ = true
+
+[connection signal="weapon_fired" from="Player" to="." method="_on_player_weapon_fired"]

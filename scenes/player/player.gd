@@ -1,11 +1,20 @@
 class_name Player
 extends CharacterBody2D
 
+signal weapon_fired(bullet_global_position: Vector2, bullet_global_rotation: float)
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var weapon_pivot: Node2D = $WeaponPivot
 @onready var body_sprite: Sprite2D = $BodySprite
+@onready var weapon_pistol: Sprite2D = $WeaponPivot/Weapon
+@onready var shot_timer: Timer = $ShotTimer
+@onready var muzzel: Node2D = $WeaponPivot/Weapon/Muzzel
 
-@export var speed = 5000
+@export var speed := 5000
+@export var fire_rate := 2.0
+
+func _ready() -> void:
+	shot_timer.start(1.0 / fire_rate)
 
 
 func _physics_process(delta: float) -> void:
@@ -30,3 +39,9 @@ func aim_at(target:Vector2):
 	else:
 		weapon_pivot.scale.y = 1
 		body_sprite.flip_h = false
+
+func fire_weapon():
+	weapon_pistol.shoot()
+	weapon_fired.emit(muzzel.global_position, muzzel.global_rotation)
+	
+	
