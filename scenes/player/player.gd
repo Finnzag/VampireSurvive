@@ -2,6 +2,8 @@ class_name Player
 extends CharacterBody2D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var weapon_pivot: Node2D = $WeaponPivot
+@onready var body_sprite: Sprite2D = $BodySprite
 
 @export var speed = 5000
 
@@ -9,8 +11,22 @@ extends CharacterBody2D
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed * delta
+	move_and_slide()
+	
 	if direction.x != 0 or direction.y != 0:
 		animation_player.play("walk")
 	else:
 		animation_player.play("idle")
-	move_and_slide()
+	
+	aim_at(get_global_mouse_position())
+
+
+func aim_at(target:Vector2):
+	var weapon_direction := weapon_pivot.global_position.direction_to(target)
+	weapon_pivot.rotation = weapon_direction.angle()
+	if target.x < global_position.x:
+		weapon_pivot.scale.y = -1
+		body_sprite.flip_h = true
+	else:
+		weapon_pivot.scale.y = 1
+		body_sprite.flip_h = false

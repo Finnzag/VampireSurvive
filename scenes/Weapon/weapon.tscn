@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://g41ova4lqlmt"]
+
+[ext_resource type="Texture2D" uid="uid://ybo2qqcsww3s" path="res://assets/textures/gun.png" id="1_uf51t"]
+[ext_resource type="Script" uid="uid://d3lf8bdgd0hyd" path="res://scenes/Weapon/weapon.gd" id="2_s8wmu"]
+
+[sub_resource type="Animation" id="Animation_uf51t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_s8wmu"]
+resource_name = "shoot"
+length = 0.19999999999999998
+step = 0.04
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4u1sj"]
+_data = {
+&"RESET": SubResource("Animation_uf51t"),
+&"shoot": SubResource("Animation_s8wmu")
+}
+
+[node name="Weapon" type="Sprite2D" unique_id=300462031]
+texture = ExtResource("1_uf51t")
+centered = false
+offset = Vector2(-5, -9)
+hframes = 4
+script = ExtResource("2_s8wmu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1362599524]
+libraries/ = SubResource("AnimationLibrary_4u1sj")
