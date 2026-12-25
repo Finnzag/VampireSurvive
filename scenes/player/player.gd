@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-signal weapon_fired(bullet_global_position: Vector2, bullet_global_rotation: float)
+signal weapon_fired(bullet_global_position: Vector2, bullet_global_rotation: float, bullet_damage: int)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var weapon_pivot: Node2D = $WeaponPivot
@@ -12,6 +12,8 @@ signal weapon_fired(bullet_global_position: Vector2, bullet_global_rotation: flo
 
 @export var speed := 5000
 @export var fire_rate := 2.0
+@export var damage_min := 3
+@export var damage_max := 5
 
 func _ready() -> void:
 	shot_timer.start(1.0 / fire_rate)
@@ -42,6 +44,7 @@ func aim_at(target:Vector2):
 
 func fire_weapon():
 	weapon_pistol.shoot()
-	weapon_fired.emit(muzzel.global_position, muzzel.global_rotation)
+	var damage := randi_range(damage_min, damage_max)
+	weapon_fired.emit(muzzel.global_position, muzzel.global_rotation, damage)
 	
 	

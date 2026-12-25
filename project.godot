@@ -25,6 +25,10 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 
+[global_group]
+
+Enemy="Enemy"
+
 [gui]
 
 common/auto_focus_strategy=1
